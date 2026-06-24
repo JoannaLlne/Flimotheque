@@ -1,0 +1,28 @@
+<html xmlns:th="http://www.thymeleaf.org"
+	data-th-replace="~{layouts/layout :: layout-filmotheque( 
+				titrePage=~{:: title},
+				contenuPage=~{:: main},
+				ressourcesSupp=~{:: #ressources-css})}">
+
+<head>
+<!-- Créer comme titre de page -->
+<title data-th-text="#{view-genre-form.title}"></title>
+<!-- Ajout de CSS tp-form.css -->
+<th:block id="ressources-css">
+	<link rel="stylesheet" data-th-href="@{/css/tp-form.css}">
+	<link rel="stylesheet" data-th-href="@{/css/tp-error.css}">
+</th:block>
+
+</head>
+<body>
+	<main>
+		<form data-th-action="@{/genres}" method="post" data-th-object="${genre}">
+			<h1 data-th-text="#{view-genre-form.h1}"></h1>
+
+			<div data-th-replace="~{fragments/fragment-genre-form :: 
+					frag-genre-form(#{view-genre-form.h1}, '/films/creer')}"></div>
+
+		</form>
+	</main>
+</body>
+</html>

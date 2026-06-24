@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	data-th-replace="~{layouts/layout :: layout-filmotheque( 
+						titrePage=~{:: title},
+						contenuPage=~{:: main},
+						ressourcesSupp=~{:: #ressources-css})}">
+<head>
+<!-- Créer comme titre de page -->
+<title data-th-text="#{view-film-form.title}"></title>
+<!-- Ajout de CSS tp-form.css -->
+<th:block id="ressources-css">
+	<link rel="stylesheet" data-th-href="@{/css/tp-form.css}">
+	<link rel="stylesheet" data-th-href="@{/css/tp-error.css}">
+</th:block>
+</head>
+<body>
+	<main>
+		<form data-th-action="@{/genres}" method="post" data-th-object="${genre}">
+			<h1 data-th-text="#{view-genre-form.h1}"></h1>
+			<div data-th-replace="~{fragments/errors/fragment-errors :: frag-errors}"></div>
+
+			<ul class="flex-outer">
+				<li>
+					<label for="inputTitre" data-th-text="#{view-genre-form.title}"></label>
+					<input type="text" id="inputTitre" data-th-field=*{titre} " required />
+					<div data-th-replace="~{fragments/errors/fragment-errors :: frag-errors('titre')}"></div>
+				</li>
+
+				<li>
+					<button type="submit" data-th-text="#{view-genre-form.save}"></button>
+				</li>
+			</ul>
+
+		</form>
+	</main>
+</body>
+</html>
